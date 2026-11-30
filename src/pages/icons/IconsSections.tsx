@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import ArrowDownTrayIcon from '~icons/heroicons/arrow-down-tray';
 import ArrowUpRightIcon from '~icons/heroicons/arrow-up-right';
 import SkillInstall from '../../components/skills/SkillInstall';
@@ -180,21 +180,44 @@ export const Examples = () => (
   </div>
 );
 
-export const Showcase = () => (
-  <div className="shell squircle-outer overflow-hidden border border-border">
-    <video
-      className="squircle-inner block aspect-square w-full bg-fg/5 object-cover"
-      src="/icons/showcase.mp4"
-      poster="/icons/showcase-poster.jpg"
-      muted
-      loop
-      autoPlay
-      playsInline
-      preload="metadata"
-      aria-label="A grid of icons swapping sets in a diagonal wave"
-    />
-  </div>
-);
+/** The 1.6 MB loop only loads once it is close to the viewport. */
+export const Showcase = () => {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [near, setNear] = useState(false);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setNear(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '400px' },
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="shell squircle-outer overflow-hidden border border-border">
+      <video
+        ref={ref}
+        className="squircle-inner block aspect-square w-full bg-fg/5 object-cover"
+        src={near ? '/icon-set/showcase.mp4' : undefined}
+        poster="/icon-set/showcase-poster.jpg"
+        muted
+        loop
+        autoPlay
+        playsInline
+        preload="none"
+        aria-label="A grid of icons swapping sets in a diagonal wave"
+      />
+    </div>
+  );
+};
 
 export const Download = () => (
   <div className="flex flex-col gap-5">
@@ -204,7 +227,7 @@ export const Download = () => (
     </p>
     <div className="flex flex-wrap gap-3">
       <a
-        href="/icons/creating-icons-set.zip"
+        href="/icon-set/creating-icons-set.zip"
         download
         className="squircle-xs inline-flex h-10 items-center gap-2 bg-fg px-4 font-medium text-on-fg outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-accent active:scale-[0.98] sm:h-9 sm:text-sm"
       >
