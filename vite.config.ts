@@ -41,6 +41,7 @@ const ROUTES = [
   '/',
   ...slugsIn('projects').map((slug) => `/project/${slug}`),
   ...slugsIn('skills').map((slug) => `/skills/${slug}`),
+  '/icons',
 ];
 
 /**

@@ -14,6 +14,8 @@ import NotFound from './pages/NotFound';
 
 /** The design editor overlay: dev, or `?design` on a deployed build. Never part of the visitor bundle. */
 const DesignEditor = lazy(() => import('./design/DesignEditor'));
+/** Its own chunk: the icon data and page code never load on the home page. */
+const IconsPage = lazy(() => import('./pages/icons/IconsPage'));
 const showEditor = import.meta.env.DEV || new URLSearchParams(window.location.search).has('design');
 
 const Page = () => (
@@ -54,7 +56,16 @@ const useStandalone = () => {
 
 function App() {
   const pageScrollerRef = useRef<HTMLDivElement>(null);
+  const { pathname } = useLocation();
   const standalone = useStandalone();
+
+  if (pathname === '/icons') {
+    return (
+      <Suspense fallback={<div className="page-scroller h-dvh" />}>
+        <IconsPage />
+      </Suspense>
+    );
+  }
 
   // A shared link renders as a document, not as the app. The palette stays —
   // it is how a visitor discovers there is more here than the one page — but

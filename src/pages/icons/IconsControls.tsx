@@ -1,0 +1,78 @@
+import { useEffect, useState } from 'react';
+import { cn } from '../../lib/utils';
+
+type Option<T extends string> = { value: T; label: string };
+
+export const Segmented = <T extends string>({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: T;
+  options: Option<T>[];
+  onChange: (value: T, target: HTMLElement) => void;
+}) => (
+  <fieldset className="m-0 flex min-w-0 rounded-full border-0 bg-fg/[0.06] p-[3px]">
+    <legend className="sr-only">{label}</legend>
+    {options.map((option) => {
+      const selected = option.value === value;
+      return (
+        <button
+          key={option.value}
+          type="button"
+          aria-pressed={selected}
+          onClick={(e) => onChange(option.value, e.currentTarget)}
+          className={cn(
+            'relative rounded-full px-2.5 py-1.5 text-sm sm:px-3 outline-none transition-[background-color,color,box-shadow] duration-200',
+            'focus-visible:ring-2 focus-visible:ring-accent',
+            selected
+              ? 'bg-surface text-fg shadow-[0_1px_2px_rgb(0_0_0/0.08),0_2px_8px_-2px_rgb(0_0_0/0.12)] dark:bg-white/12'
+              : 'text-muted hover:text-fg',
+          )}
+        >
+          {option.label}
+        </button>
+      );
+    })}
+  </fieldset>
+);
+
+/** Follows the `.dark` class the site's theme provider writes on <html>. */
+export const useIsDark = () => {
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
+  useEffect(() => {
+    const root = document.documentElement;
+    const sync = () => setDark(root.classList.contains('dark'));
+    const observer = new MutationObserver(sync);
+    observer.observe(root, { attributes: true, attributeFilter: ['class'] });
+    return () => observer.disconnect();
+  }, []);
+  return dark;
+};
+
+/**
+ * The icons carry an OS-dark media rule that steps aside for `.light`. The
+ * site marks only dark, so on a dark OS with the site switched to light the
+ * icons would still paint dark. This page adds `.light` while it is mounted.
+ */
+export const useLightClass = (dark: boolean) => {
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle('light', !dark);
+    return () => root.classList.remove('light');
+  }, [dark]);
+};
+
+export const useColumns = (wide: number, narrow: number) => {
+  const query = '(min-width: 640px)';
+  const [isWide, setIsWide] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const media = window.matchMedia(query);
+    const onChange = () => setIsWide(media.matches);
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
+  }, []);
+  return isWide ? wide : narrow;
+};

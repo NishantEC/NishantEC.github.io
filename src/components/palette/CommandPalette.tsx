@@ -72,6 +72,15 @@ const CommandPalette = () => {
       })),
 
       {
+        id: 'icons',
+        label: 'Icons',
+        group: 'Agent skills',
+        icon: <ArchiveIcon />,
+        keywords: 'creating-icons icon set svg free open source',
+        run: () => navigate('/icons'),
+      },
+
+      {
         id: 'copy-email',
         label: 'Copy my email',
         group: 'Contact',
