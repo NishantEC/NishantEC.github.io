@@ -3,13 +3,15 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import dotmetricsMark from '../../assets/dotmetrics-mark.svg';
 import nekoAppIcon from '../../assets/neko-app-icon.svg';
+import { FEATURED_SKILL_SLUGS, selectBySlug } from '../../content/featured';
 import GemShader from '../ui/GemShader';
 import FlyingAscii from './FlyingAscii';
+import IconMarks from './IconMarks';
 import { EnformMark } from './LogoMarks';
 
 type Palette = [string, string, string];
 type Output = {
-  skill: string;
+  slug: string;
   label: string;
   note: string;
   /** Gem backdrop, pale for light theme and deep for dark, like the project cards. */
@@ -39,10 +41,24 @@ const Mark = ({ children, className = '' }: { children: React.ReactNode; classNa
 );
 
 // One slide per skill, showing what that skill made. Adding a skill later
-// means adding one entry here; the card layout does not change.
+// means adding one entry here; the card layout does not change. The order, and
+// so the slide the card opens on, comes from FEATURED_SKILL_SLUGS.
 const OUTPUTS: Output[] = [
   {
-    skill: 'video2ascii',
+    slug: 'creating-icons',
+    label: 'creating-icons',
+    note: 'icons with hover motion',
+    // Sky, close to the light blue of the icons page.
+    gem: { light: ['#f0f9ff', '#bae6fd', '#7dd3fc'], dark: ['#7dd3fc', '#0369a1', '#061a2b'] },
+    duration: 6000,
+    render: (active) => (
+      <div className="flex h-full items-center justify-center pb-10 sm:pr-44 sm:pb-0 sm:pl-28">
+        <IconMarks suffix="showcase" active={active} className="w-48 sm:w-64" />
+      </div>
+    ),
+  },
+  {
+    slug: 'video2ascii',
     label: 'video2ascii',
     note: 'video into ascii art',
     // Plain near black, like the clip it came from. The butterfly is the one
@@ -53,7 +69,7 @@ const OUTPUTS: Output[] = [
     render: (active) => <FlyingAscii active={active} duration={7000} />,
   },
   {
-    skill: 'creating-logos',
+    slug: 'creating-logos',
     label: 'creating-logos',
     note: 'logos and app icons',
     // Citrine.
@@ -73,6 +89,8 @@ const OUTPUTS: Output[] = [
   },
 ];
 
+const SLIDES = selectBySlug(OUTPUTS, FEATURED_SKILL_SLUGS);
+
 // Light ink for a slide with a dark backdrop, whatever the site theme is.
 const DARK_INK = {
   '--fg': 'oklch(0.97 0.01 200)',
@@ -85,14 +103,11 @@ const SkillsShowcase = () => {
   const navigate = useNavigate();
   const reducedMotion = useReducedMotion();
   const [active, setActive] = useState(0);
-  const current = OUTPUTS[active];
+  const current = SLIDES[active];
 
   useEffect(() => {
     if (reducedMotion) return;
-    const id = setTimeout(
-      () => setActive((i) => (i + 1) % OUTPUTS.length),
-      OUTPUTS[active].duration,
-    );
+    const id = setTimeout(() => setActive((i) => (i + 1) % SLIDES.length), SLIDES[active].duration);
     return () => clearTimeout(id);
   }, [reducedMotion, active]);
 
@@ -103,7 +118,7 @@ const SkillsShowcase = () => {
     >
       {/* One gem per skill, crossfading with the slide so the card takes on the
           colour of whichever skill is showing. */}
-      {OUTPUTS.map((output, i) => (
+      {SLIDES.map((output, i) => (
         <span
           key={output.label}
           aria-hidden="true"
@@ -119,11 +134,11 @@ const SkillsShowcase = () => {
       ))}
       <button
         type="button"
-        onClick={() => navigate('/skills/' + current.skill)}
-        aria-label={'Open ' + current.skill}
+        onClick={() => navigate('/skills/' + current.slug)}
+        aria-label={'Open ' + current.slug}
         className="absolute inset-0 cursor-pointer appearance-none"
       >
-        {OUTPUTS.map((output, i) => (
+        {SLIDES.map((output, i) => (
           <span
             key={output.label}
             aria-hidden={i !== active}
@@ -149,12 +164,12 @@ const SkillsShowcase = () => {
           {pad(active + 1)}
         </span>
         <span className="font-mono text-xs text-muted transition-colors duration-700">
-          / {pad(OUTPUTS.length)} · {current.note}
+          / {pad(SLIDES.length)} · {current.note}
         </span>
       </span>
 
       <ol className="absolute top-1/2 right-6 hidden -translate-y-1/2 text-right sm:block">
-        {OUTPUTS.map((output, i) => (
+        {SLIDES.map((output, i) => (
           <li key={output.label}>
             <button
               type="button"

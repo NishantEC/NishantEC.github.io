@@ -3,7 +3,7 @@ import ArrowDownTrayIcon from '~icons/heroicons/arrow-down-tray';
 import ArrowUpRightIcon from '~icons/heroicons/arrow-up-right';
 import SkillInstall from '../../components/skills/SkillInstall';
 import { cn } from '../../lib/utils';
-import { play } from './IconGrid';
+import { play } from './iconMotion';
 import { brands, counts, type IconEntry, objects, svgFor, withSuffix } from './iconSvg';
 
 export const SKILL_URL = 'https://github.com/NishantEC/skills/tree/main/skills/creating-icons';

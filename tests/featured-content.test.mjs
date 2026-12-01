@@ -18,3 +18,10 @@ test('keeps curated entries in display order and skips unavailable entries', () 
     [{ slug: 'enform' }, { slug: 'cterm' }],
   );
 });
+
+test('opens the skills showcase on creating-icons, with the older skills after it', () => {
+  assert.deepEqual(
+    [...scope.exports.FEATURED_SKILL_SLUGS],
+    ['creating-icons', 'video2ascii', 'creating-logos'],
+  );
+});

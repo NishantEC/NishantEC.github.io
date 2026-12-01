@@ -6,6 +6,7 @@ import type { ProjectStatus } from '../../content/schema';
 import MdxBody from '../content/MdxBody';
 import ProjectThumb from '../projects/ProjectThumb';
 import AsciiArt from '../skills/AsciiArt';
+import IconsDemo, { IconsGallery } from '../skills/IconsDemo';
 import SectionLabel from '../skills/SectionLabel';
 import SkillInstall from '../skills/SkillInstall';
 
@@ -97,6 +98,14 @@ const ASCII_PARTS = {
   Demo: AsciiArt,
 } as unknown as Record<string, ComponentType>;
 
+const ICON_PARTS = {
+  Install: SkillInstall,
+  Demo: IconsDemo,
+  Gallery: IconsGallery,
+} as unknown as Record<string, ComponentType>;
+
+const DEMO_PARTS = { ascii: ASCII_PARTS, icons: ICON_PARTS };
+
 const SKILL_PARTS = { Install: SkillInstall } as unknown as Record<string, ComponentType>;
 
 const SkillView = ({ slug }: { slug: string }) => {
@@ -104,10 +113,10 @@ const SkillView = ({ slug }: { slug: string }) => {
   if (!entry) return null;
 
   // Most entries are a demo with prose under it, and the layout can put the
-  // demo up top without the content file having an opinion. The ASCII entry
-  // runs install, demo, playground and writing in a deliberate order, so it
-  // places its own parts and gets no slot here — see `MdxBody`'s `extra`.
-  const composed = entry.demo === 'ascii';
+  // demo up top without the content file having an opinion. The ASCII and
+  // icons entries run install, demo and writing in a deliberate order, so they
+  // place their own parts and get no slot here — see `MdxBody`'s `extra`.
+  const parts = entry.demo ? DEMO_PARTS[entry.demo] : SKILL_PARTS;
 
   return (
     /* The demo comes first. A skill page is something to play with, not
@@ -118,7 +127,7 @@ const SkillView = ({ slug }: { slug: string }) => {
           the art was large; it is a small square now and the breakout only
           bought a third alignment. */}
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
-        <MdxBody Content={entry.Content} extra={composed ? ASCII_PARTS : SKILL_PARTS} />
+        <MdxBody Content={entry.Content} extra={parts} />
       </div>
     </div>
   );

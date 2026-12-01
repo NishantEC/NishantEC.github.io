@@ -17,6 +17,9 @@ const descriptionFor = (tab: PanelTab) => {
   return skills.find((v) => v.slug === tab.slug)?.blurb ?? DEFAULT_DESCRIPTION;
 };
 
+const imageFor = (tab: PanelTab) =>
+  tab.kind === 'skill' ? skills.find((v) => v.slug === tab.slug)?.image : undefined;
+
 /**
  * Resolve a URL back into a tab, so a pasted link finds the right item.
  *
@@ -108,6 +111,7 @@ const PanelRouteSync = () => {
           title: `${active.title} — ${profile.name}`,
           description: descriptionFor(active),
           path: tabPath(active),
+          image: imageFor(active),
         }
       : {
           title: `${profile.name} • ${profile.role}`,

@@ -1,27 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { cn } from '../../lib/utils';
+import { play } from './iconMotion';
 import { type IconEntry, type IconStyle, iconsFor, svgFor, withSuffix } from './iconSvg';
 
 const WAVE_EVERY = 3400;
 const STEP = 55;
-const PLAY_FOR = 1150;
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-const playTimers = new WeakMap<Element, number>();
-
-/** Restarts the icon's hover keyframes from its first frame. */
-export const play = (holder: Element | null | undefined) => {
-  if (!(holder instanceof HTMLElement)) return;
-  holder.classList.remove('is-playing');
-  void holder.offsetWidth;
-  holder.classList.add('is-playing');
-  window.clearTimeout(playTimers.get(holder));
-  playTimers.set(
-    holder,
-    window.setTimeout(() => holder.classList.remove('is-playing'), PLAY_FOR),
-  );
-};
 
 const Tile = ({
   icon,

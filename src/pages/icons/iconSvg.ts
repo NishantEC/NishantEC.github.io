@@ -1,5 +1,7 @@
 import data from './iconData.json';
 
+export { withSuffix } from './iconMotion';
+
 export type IconStyle = 'layered' | 'flat' | 'line';
 
 export type IconEntry = {
@@ -30,18 +32,6 @@ export const svgFor = (icon: IconEntry, style: IconStyle, small = false) => {
   if (style === 'flat') return (small ? icon.flat16 : icon.flat) ?? '';
   return (small ? icon.layered16 : icon.layered) ?? '';
 };
-
-/**
- * Gradient and mask ids resolve to the first element with that id in the
- * document, so a second copy of the same icon would borrow the first copy's
- * paint (and lose it entirely when that copy is hidden). Each placement gets
- * its own suffix.
- */
-export const withSuffix = (svg: string, suffix: string) =>
-  svg
-    .replace(/\sid="([^"]+)"/g, ` id="$1-${suffix}"`)
-    .replace(/url\(#([^)]+)\)/g, `url(#$1-${suffix})`)
-    .replace(/href="#([^"]+)"/g, `href="#$1-${suffix}"`);
 
 export const motionCss = [
   ...objects.map((icon) => icon.css ?? ''),

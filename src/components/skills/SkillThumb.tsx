@@ -3,6 +3,7 @@ import { useRef } from 'react';
 import preview from '../../assets/skills/butterfly-preview.json';
 import type { SkillMeta } from '../../content/schema';
 import { useFrameClock } from '../../utils/useFrameClock';
+import IconMarks from './IconMarks';
 import LogoMarks from './LogoMarks';
 
 // Baked from the same butterfly.mp4 used by the interactive ASCII page.
@@ -24,6 +25,14 @@ const SkillThumb = ({ demo, slug }: { demo: SkillMeta['demo']; slug: string }) =
     return (
       <div className="h-full bg-bg" aria-hidden="true">
         <LogoMarks />
+      </div>
+    );
+  }
+
+  if (slug === 'creating-icons') {
+    return (
+      <div className="grid h-full place-items-center bg-bg">
+        <IconMarks suffix="thumb" className="w-40" />
       </div>
     );
   }
