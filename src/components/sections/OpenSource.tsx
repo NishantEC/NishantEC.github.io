@@ -46,12 +46,14 @@ const OpenSource = ({ index }: { index?: number }) => {
       <SectionLabel index={index}>open source</SectionLabel>
 
       <div className="grid gap-3 sm:grid-cols-2">
-        {projects.map((project) => (
+        {projects.map((project, i) => (
           <button
             type="button"
             key={project.slug}
             onClick={() => openProject(project.slug)}
-            className="shell squircle-outer relative flex flex-col text-left transition-transform hover:-translate-y-0.5 [--shell-pad:1rem]"
+            data-reveal
+            style={{ '--i': i } as React.CSSProperties}
+            className="shell squircle-outer relative flex flex-col text-left transition-[translate,scale] duration-200 ease-out motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.985] [--shell-pad:0.5rem]"
           >
             {/* Shares a `layoutId` with the same block in the pane, so the card
                 flies into the panel it opens instead of the two cross-fading. */}
@@ -66,13 +68,13 @@ const OpenSource = ({ index }: { index?: number }) => {
             </motion.div>
 
             {starsFor(project.slug) > 0 && (
-              <span className="absolute top-6 right-6 flex items-center gap-1 text-sm text-muted">
+              <span className="absolute top-4 right-4 flex items-center gap-1 text-sm text-muted">
                 ⭐ {starsFor(project.slug)}
               </span>
             )}
 
-            <h3 className="mb-1">{project.title}</h3>
-            <p className="text-sm text-muted">{project.tagline}</p>
+            <h3 className="mb-1 px-2">{project.title}</h3>
+            <p className="px-2 pb-2 text-sm text-muted">{project.tagline}</p>
           </button>
         ))}
       </div>

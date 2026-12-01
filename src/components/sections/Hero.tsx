@@ -50,14 +50,18 @@ const Hero = () => {
           Now building RIA, Healthifyme's AI health coach
         </span>
       )}
-      <div className="flex flex-col gap-1">
+      <div data-reveal className="flex flex-col gap-1">
         <h1 className="font-display text-2xl leading-8 tracking-[-0.6px] italic">{profile.name}</h1>
         <p className="font-mono text-[11px] tracking-widest text-muted uppercase">
           Product engineer · {profile.location}
         </p>
       </div>
 
-      <div className="flex max-w-2xl flex-col gap-4 leading-[26px] text-muted">
+      <div
+        data-reveal
+        style={{ '--i': 1 } as React.CSSProperties}
+        className="flex max-w-2xl flex-col gap-4 leading-[26px] text-muted"
+      >
         <p>
           I'm a <strong className="text-fg">product engineer</strong> at{' '}
           <strong className="text-fg">Healthifyme</strong>, working on RIA, an AI health coach. I
@@ -70,7 +74,11 @@ const Hero = () => {
         </p>
       </div>
 
-      <div className="flex items-center gap-4">
+      <div
+        data-reveal
+        style={{ '--i': 2 } as React.CSSProperties}
+        className="flex items-center gap-4"
+      >
         <CopyEmailButton />
         <Contacts />
       </div>

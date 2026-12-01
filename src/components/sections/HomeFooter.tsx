@@ -30,7 +30,7 @@ const HomeFooter = () => {
 
   return (
     <footer className="section flex flex-col gap-5">
-      <div className="shell squircle-outer">
+      <div data-reveal className="shell squircle-outer">
         <div className="shell-in gem squircle-inner relative overflow-hidden" style={gemVars}>
           <GemShader light={CITRINE.light} dark={CITRINE.dark} />
           <div className="relative flex flex-wrap items-end justify-between gap-6 px-8 py-9 text-(--gem-cap-fg) sm:px-10 sm:py-10">

@@ -40,7 +40,7 @@ export const DESIGN: Design = {
   palette: 'current',
   background: 'print',
   surface: 'glass',
-  radius: 32,
+  radius: 16,
   statusPill: false,
   /** Not decided yet: stays as it is today until locked. */
   headings: 'current',

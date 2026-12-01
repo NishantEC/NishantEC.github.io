@@ -76,7 +76,7 @@ const gemVars = ([l1, l2, l3]: Palette, [g1, g2, g3]: Palette) =>
 // The glass shell and the card inside it share one radius token: the inner
 // corner is the outer one minus the shell's padding (utilities in index.css).
 const FRAME =
-  'shell group w-full squircle-outer transition-transform duration-300 hover:-translate-y-0.5';
+  'shell group w-full squircle-outer transition-[translate,scale] duration-300 ease-out motion-safe:hover:-translate-y-0.5 motion-safe:has-active:scale-[0.985]';
 const INNER = 'shell-in relative block h-full w-full overflow-hidden squircle-inner';
 const LIFT =
   'transition-transform duration-500 ease-out group-hover:-translate-y-1.5 motion-reduce:transform-none';
@@ -133,14 +133,14 @@ const SelectedWork = () => {
 
   return (
     <section className="section" id="projects" aria-labelledby="latest-work-title">
-      <div id="latest-work-title" className="mb-8">
+      <div id="latest-work-title" data-reveal className="mb-8">
         <SectionLabel index={1}>latest work</SectionLabel>
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {/* Skills sits among the projects as one wide entry, showing what the
             skills actually made rather than a separate section about them.
             8/3 keeps its height equal to a 4/3 card beside it. */}
-        <div id="skills" className={FRAME + ' grid scroll-mt-24 sm:col-span-2'}>
+        <div id="skills" data-reveal className={FRAME + ' grid scroll-mt-24 sm:col-span-2'}>
           <div className={INNER + ' aspect-[4/3] bg-bg text-fg sm:aspect-[8/3] lg:aspect-auto'}>
             <SkillsShowcase />
           </div>
@@ -155,7 +155,12 @@ const SelectedWork = () => {
           const vars = gemVars(media?.light ?? QUARTZ.light, media?.dark ?? QUARTZ.dark);
 
           return (
-            <div key={project.slug} className={FRAME + (wide ? ' lg:col-span-2' : '')}>
+            <div
+              key={project.slug}
+              data-reveal
+              style={{ '--i': (i + 1) % 3 } as React.CSSProperties}
+              className={FRAME + (wide ? ' lg:col-span-2' : '')}
+            >
               <a
                 href={destination}
                 target="_blank"

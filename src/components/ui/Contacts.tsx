@@ -116,7 +116,7 @@ const Contacts = () => {
   return (
     <nav
       aria-label="Elsewhere"
-      className="shell squircle-outer relative flex items-center gap-0.5 [--shell-pad:0.25rem]"
+      className="shell squircle-outer round-stack relative flex items-center gap-0.5 [--shell-pad:0.25rem]"
       onPointerLeave={onRailLeave}
     >
       {box && (

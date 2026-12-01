@@ -37,13 +37,14 @@ const buttonVariants = cva(
         default: cn(
           'border-transparent bg-fg text-on-fg shadow-xs',
           'not-disabled:before:inset-shadow-[0_1px_--theme(--color-white/16%)]',
-          'hover:opacity-90 active:scale-[0.98] active:shadow-none',
+          'hover:opacity-90 motion-safe:hover:-translate-y-px motion-safe:active:scale-[0.97] active:shadow-none',
         ),
         outline: cn(
           'border-transparent bg-surface text-fg shadow-xs/5',
-          'hover:bg-fg/5 active:scale-[0.98] active:shadow-none',
+          'hover:bg-fg/5 motion-safe:hover:-translate-y-px motion-safe:active:scale-[0.97] active:shadow-none',
         ),
-        ghost: 'border-transparent text-muted hover:bg-fg/5 hover:text-fg active:scale-[0.98]',
+        ghost:
+          'border-transparent text-muted hover:bg-fg/5 hover:text-fg motion-safe:active:scale-[0.97]',
         link: 'border-transparent text-fg underline-offset-4 hover:underline',
       },
     },

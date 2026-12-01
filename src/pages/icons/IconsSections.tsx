@@ -44,7 +44,7 @@ export const Section = ({
   children: ReactNode;
 }) => (
   <section className="flex flex-col gap-5">
-    <div className="flex flex-col gap-1.5">
+    <div data-reveal className="flex flex-col gap-1.5">
       <span className="font-mono text-[11px] text-muted uppercase tracking-[0.14em]">{label}</span>
       <h2 className="font-display text-3xl italic leading-tight tracking-[-0.5px]">{title}</h2>
     </div>
@@ -61,7 +61,10 @@ const Point = ({
   children: ReactNode;
   aside?: ReactNode;
 }) => (
-  <div className="grid gap-4 border-border border-t py-6 first:border-t-0 first:pt-0 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-10">
+  <div
+    data-reveal
+    className="grid gap-4 border-border border-t py-6 first:border-t-0 first:pt-0 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-10"
+  >
     <div className="flex max-w-md flex-col gap-1.5">
       <h3 className="font-medium text-fg">{title}</h3>
       <p className="text-muted leading-relaxed">{children}</p>
@@ -100,7 +103,10 @@ export const Pitch = () => (
 );
 
 const Step = ({ n, title, children }: { n: number; title: string; children: ReactNode }) => (
-  <li className="grid grid-cols-[1.25rem_1fr] gap-2 sm:grid-cols-[1.75rem_1fr] sm:gap-3">
+  <li
+    data-reveal
+    className="grid grid-cols-[1.25rem_1fr] gap-2 sm:grid-cols-[1.75rem_1fr] sm:gap-3"
+  >
     <span className="font-display text-2xl text-muted italic leading-none">{n}</span>
     <div className="flex min-w-0 flex-col gap-1.5">
       <h3 className="font-medium text-fg">{title}</h3>
@@ -137,7 +143,10 @@ export const HowItWorks = () => (
 );
 
 const ExampleRow = ({ icon }: { icon: IconEntry }) => (
-  <div className="grid gap-4 border-border border-t py-6 first:border-t-0 first:pt-0 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8">
+  <div
+    data-reveal
+    className="grid gap-4 border-border border-t py-6 first:border-t-0 first:pt-0 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8"
+  >
     <p className="max-w-sm text-fg leading-relaxed">
       <span className="text-muted">“</span>
       {icon.prompt}
@@ -204,7 +213,7 @@ export const Showcase = () => {
   }, []);
 
   return (
-    <div className="shell squircle-outer overflow-hidden">
+    <div data-reveal className="shell squircle-outer overflow-hidden">
       <video
         ref={ref}
         className="squircle-inner block aspect-square w-full bg-fg/5 object-cover"
@@ -222,7 +231,7 @@ export const Showcase = () => {
 };
 
 export const Download = () => (
-  <div className="flex flex-col gap-5">
+  <div data-reveal className="flex flex-col gap-5">
     <p className="max-w-lg text-muted leading-relaxed">
       {counts.layered} colour icons in layered and flat, {counts.line} line icons, the motion CSS
       and the spec each one was drawn from. Use them anywhere, no credit needed.
@@ -231,7 +240,7 @@ export const Download = () => (
       <a
         href="/icon-set/creating-icons-set.zip"
         download
-        className="squircle-xs inline-flex h-10 items-center gap-2 bg-fg px-4 font-medium text-on-fg outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-accent active:scale-[0.98] sm:h-9 sm:text-sm"
+        className="squircle-xs inline-flex h-10 items-center gap-2 bg-fg px-4 font-medium text-on-fg outline-none transition-[opacity,translate,scale] duration-200 ease-out motion-safe:hover:-translate-y-px hover:opacity-90 focus-visible:ring-2 focus-visible:ring-accent motion-safe:active:scale-[0.97] sm:h-9 sm:text-sm"
       >
         <ArrowDownTrayIcon className="size-4" />
         Download the set
@@ -240,7 +249,7 @@ export const Download = () => (
         href={SKILL_URL}
         target="_blank"
         rel="noreferrer"
-        className="squircle-xs inline-flex h-10 items-center gap-2 bg-fg/[0.06] px-4 font-medium text-fg outline-none transition-colors hover:bg-fg/10 focus-visible:ring-2 focus-visible:ring-accent active:scale-[0.98] sm:h-9 sm:text-sm"
+        className="squircle-xs inline-flex h-10 items-center gap-2 bg-fg/[0.06] px-4 font-medium text-fg outline-none transition-[background-color,translate,scale] duration-200 ease-out motion-safe:hover:-translate-y-px hover:bg-fg/10 focus-visible:ring-2 focus-visible:ring-accent motion-safe:active:scale-[0.97] sm:h-9 sm:text-sm"
       >
         The skill on GitHub
         <ArrowUpRightIcon className="size-4" />

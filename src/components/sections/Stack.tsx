@@ -53,11 +53,18 @@ const Stack = ({ index }: { index?: number }) => {
 
   return (
     <section className="section flex scroll-mt-24 flex-col gap-8" id="stack">
-      <SectionLabel index={index}>stack</SectionLabel>
+      <div data-reveal>
+        <SectionLabel index={index}>stack</SectionLabel>
+      </div>
 
       <div className="grid grid-cols-4 gap-x-4 gap-y-6 sm:grid-cols-7">
-        {STACK.map(({ name, Icon }) => (
-          <div key={name} className="flex flex-col items-center gap-2">
+        {STACK.map(({ name, Icon }, i) => (
+          <div
+            key={name}
+            data-reveal
+            style={{ '--i': i % 7 } as React.CSSProperties}
+            className="flex flex-col items-center gap-2"
+          >
             <Icon className="size-7" />
             <span className="text-center text-xs text-muted">{name}</span>
           </div>

@@ -41,9 +41,15 @@ const ProjectView = ({ slug }: { slug: string }) => {
         </span>
       </motion.div>
 
-      <p className="leading-[26px] text-muted">{project.tagline}</p>
+      <p data-reveal className="leading-[26px] text-muted">
+        {project.tagline}
+      </p>
 
-      <dl className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
+      <dl
+        data-reveal
+        style={{ '--i': 1 } as React.CSSProperties}
+        className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted"
+      >
         <dt className="sr-only">Status</dt>
         <dd className="squircle-xs bg-fg/6 px-2 py-0.5 text-xs">{STATUS_LABEL[project.status]}</dd>
         <dt className="sr-only">Year</dt>
@@ -56,7 +62,11 @@ const ProjectView = ({ slug }: { slug: string }) => {
         )}
       </dl>
 
-      <ul className="flex flex-wrap gap-1.5">
+      <ul
+        data-reveal
+        style={{ '--i': 2 } as React.CSSProperties}
+        className="flex flex-wrap gap-1.5"
+      >
         {project.stack.map((tech) => (
           <li key={tech} className="squircle-xs bg-fg/6 px-2 py-1 text-xs text-muted">
             {tech}

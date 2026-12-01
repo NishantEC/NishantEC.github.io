@@ -11,11 +11,13 @@ const Experience = ({ index }: { index?: number }) => {
 
   return (
     <section className="section flex scroll-mt-24 flex-col gap-8" id="experience">
-      <SectionLabel index={index}>experience</SectionLabel>
+      <div data-reveal>
+        <SectionLabel index={index}>experience</SectionLabel>
+      </div>
 
       <ul className="flex flex-col gap-12">
         {experience.map((job) => (
-          <li key={job.company} className="flex flex-col gap-2">
+          <li key={job.company} data-reveal className="flex flex-col gap-2">
             <div className="flex flex-col gap-1">
               <div>
                 <p className="text-sm text-muted">

@@ -4,7 +4,7 @@ export type Theme = 'light' | 'dark' | 'system';
 
 type ThemeContextValue = {
   theme: Theme;
-  /** `origin` is the click point the reveal expands from; omit it to swap instantly. */
+  /** `origin` is the click point. Kept for callers; the theme change is a cross-fade now and ignores it. */
   setTheme: (theme: Theme, origin?: { x: number; y: number }) => void;
 };
 
@@ -35,7 +35,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     () => (localStorage.getItem(STORAGE_KEY) as Theme | null) ?? 'system',
   );
 
-  const setTheme = useCallback((next: Theme, origin?: { x: number; y: number }) => {
+  const setTheme = useCallback((next: Theme, _origin?: { x: number; y: number }) => {
     const commit = () => {
       setThemeState(next);
       // "system" is the absence of a preference, so it clears storage rather than storing a value.
@@ -47,9 +47,10 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
       apply(next);
     };
 
-    // A circular reveal from whatever was clicked. View Transitions snapshots
-    // the old frame and cross-fades it, so the clip-path only has to animate the
-    // incoming layer — no duplicated DOM, no flash of the wrong theme.
+    // A cross-fade. View Transitions snapshots the old frame, so only the
+    // incoming layer has to fade in over it — no duplicated DOM, no flash of
+    // the wrong theme. `_origin` is kept in the signature for callers that
+    // pass a click point; the fade does not need one.
     const doc = document as Document & {
       startViewTransition?: (cb: () => void) => { ready: Promise<void> };
     };
@@ -59,26 +60,11 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
       return;
     }
 
-    // Keyboard activation has no click point, so the wipe starts from the middle
-    // rather than not happening at all.
-    const from = origin ?? { x: innerWidth / 2, y: innerHeight / 2 };
-
-    // Radius to the furthest corner, so the circle always finishes off-screen.
-    const radius = Math.hypot(
-      Math.max(from.x, innerWidth - from.x),
-      Math.max(from.y, innerHeight - from.y),
-    );
-
     doc.startViewTransition(commit).ready.then(() => {
       document.documentElement.animate(
+        { opacity: [0, 1] },
         {
-          clipPath: [
-            `circle(0px at ${from.x}px ${from.y}px)`,
-            `circle(${radius}px at ${from.x}px ${from.y}px)`,
-          ],
-        },
-        {
-          duration: 520,
+          duration: 320,
           easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
           pseudoElement: '::view-transition-new(root)',
         },

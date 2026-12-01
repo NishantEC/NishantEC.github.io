@@ -68,6 +68,7 @@ const IconsPage = () => {
         <header className="flex flex-col gap-8">
           <Link
             to="/"
+            data-reveal
             className="group inline-flex items-center gap-2 self-start rounded-full py-1 pr-3 pl-1 text-muted text-sm outline-none transition-colors hover:text-fg focus-visible:ring-2 focus-visible:ring-accent"
           >
             <span className="grid size-7 place-items-center rounded-full bg-fg/6 transition-colors group-hover:bg-fg/10">
@@ -76,7 +77,11 @@ const IconsPage = () => {
             Back
           </Link>
 
-          <div className="flex max-w-2xl flex-col gap-4">
+          <div
+            data-reveal
+            style={{ '--i': 1 } as React.CSSProperties}
+            className="flex max-w-2xl flex-col gap-4"
+          >
             <span className="font-mono text-[11px] text-muted uppercase tracking-[0.14em]">
               Agent skill · free and open source
             </span>
@@ -92,7 +97,11 @@ const IconsPage = () => {
         </header>
 
         <section aria-label="Icon preview" className="-mt-6 flex flex-col gap-4">
-          <div className="flex flex-wrap items-center gap-2">
+          <div
+            data-reveal
+            style={{ '--i': 2 } as React.CSSProperties}
+            className="flex flex-wrap items-center gap-2"
+          >
             <Segmented label="Style" value={style} options={STYLES} onChange={(v) => setStyle(v)} />
             {style !== 'line' && (
               <Segmented
@@ -116,12 +125,17 @@ const IconsPage = () => {
             />
           </div>
 
-          {/* The tiles' corners are the panel's minus its padding, so the
-              corner tiles sit parallel to the panel and the shell around it. */}
-          <div className="shell squircle-outer">
-            <div className="squircle-inner bg-surface/40 p-(--inner-pad) [--inner-pad:0.625rem] sm:[--inner-pad:1rem] dark:bg-white/[0.02]">
-              <IconGrid style={style} allOn={allOn} columns={columns} />
-            </div>
+          {/* Tiles sit straight in the shell, its padding equal to the gap
+              between them. Their corners are the shell's minus that padding
+              (r-tile), so the corner tiles run parallel to the shell. A panel
+              between the two left no room at radius 16: shell 7 + panel 16
+              of inset would have needed a negative tile radius. */}
+          <div
+            data-reveal
+            style={{ '--i': 3 } as React.CSSProperties}
+            className="shell squircle-outer [--shell-pad:0.375rem] sm:[--shell-pad:0.5rem]"
+          >
+            <IconGrid style={style} allOn={allOn} columns={columns} />
           </div>
 
           <p className="text-muted text-sm">

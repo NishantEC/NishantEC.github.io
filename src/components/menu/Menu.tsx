@@ -188,9 +188,10 @@ const Menu = () => {
           {isOpen && (
             <motion.div
               className="relative flex flex-col gap-1.5 overflow-hidden p-1.5 pt-0"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
+              initial={{ height: 0, opacity: 0, scale: 0.96 }}
+              animate={{ height: 'auto', opacity: 1, scale: 1 }}
+              exit={{ height: 0, opacity: 0, scale: 0.96 }}
+              style={{ transformOrigin: 'top center' }}
               transition={{ duration: TRANSITION_DURATION / 1000, ease: [0.33, 1, 0.68, 1] }}
             >
               {sections.map((section) => (
