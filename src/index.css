@@ -37,8 +37,8 @@
 
   .dark {
     color-scheme: dark;
-    --bg: hsl(24 5% 10%);
-    --surface: hsl(24 5% 15%);
+    --bg: #0a0a0b;
+    --surface: #161617;
     --fg: var(--color-stone-100);
     --muted: var(--color-stone-400);
     --border: --alpha(var(--color-stone-50) / 10%);

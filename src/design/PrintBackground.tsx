@@ -15,7 +15,7 @@ const TONES = {
     light: ['#5b9cf0', '#629ff0', '#6aa5f1', '#73abf2'],
   },
   current: {
-    dark: ['#1b1918', '#211e1c', '#282421', '#302a26'],
+    dark: ['#0a0a0b', '#0e0e0f', '#121213', '#171718'],
     light: ['#fafaf9', '#f3f2f0', '#ecebe8', '#e4e2de'],
   },
 } as const;
