@@ -2,6 +2,7 @@ import { type ReactNode, useEffect, useRef, useState } from 'react';
 import ArrowDownTrayIcon from '~icons/heroicons/arrow-down-tray';
 import ArrowUpRightIcon from '~icons/heroicons/arrow-up-right';
 import SkillInstall from '../../components/skills/SkillInstall';
+import { useResolvedTheme } from '../../design/design';
 import { cn } from '../../lib/utils';
 import { play } from './iconMotion';
 import { brands, counts, type IconEntry, objects, svgFor, withSuffix } from './iconSvg';
@@ -192,13 +193,36 @@ export const Examples = () => (
 );
 
 /** The 1.6 MB loop only loads once it is close to the viewport. */
+type Theme = 'light' | 'dark';
+
+/* One loop per theme, each filmed on that theme's shell fill. The video is the
+ * shell's whole surface (no padding band), so its corners are the shell's. */
+const SHOWCASE: Record<Theme, { src: string; poster: string; fill: string }> = {
+  light: {
+    src: '/icon-set/showcase-light.mp4',
+    poster: '/icon-set/showcase-light-poster.jpg',
+    fill: 'bg-[#f8f8f8]',
+  },
+  dark: {
+    src: '/icon-set/showcase-dark.mp4',
+    poster: '/icon-set/showcase-dark-poster.jpg',
+    fill: 'bg-[#141415]',
+  },
+};
+const THEMES: Theme[] = ['light', 'dark'];
+
+/** The loops only load once the shell is close to the viewport, and only for
+ * the themes that have been shown. */
 export const Showcase = () => {
-  const ref = useRef<HTMLVideoElement>(null);
+  const theme = useResolvedTheme();
+  const root = useRef<HTMLDivElement>(null);
+  const videos = useRef<Record<Theme, HTMLVideoElement | null>>({ light: null, dark: null });
   const [near, setNear] = useState(false);
+  const [loaded, setLoaded] = useState<Theme[]>([]);
 
   useEffect(() => {
-    const video = ref.current;
-    if (!video) return;
+    const shell = root.current;
+    if (!shell) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -208,24 +232,51 @@ export const Showcase = () => {
       },
       { rootMargin: '400px' },
     );
-    observer.observe(video);
+    observer.observe(shell);
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (near) setLoaded((list) => (list.includes(theme) ? list : [...list, theme]));
+  }, [near, theme]);
+
+  useEffect(() => {
+    const active = videos.current[theme];
+    const other = videos.current[theme === 'dark' ? 'light' : 'dark'];
+    if (!active) return;
+    if (other && other.currentTime > 0) active.currentTime = other.currentTime;
+    other?.pause();
+    if (loaded.includes(theme)) active.play().catch(() => {});
+  }, [theme, loaded]);
+
   return (
-    <div data-reveal className="shell squircle-outer overflow-hidden">
-      <video
-        ref={ref}
-        className="squircle-inner block aspect-square w-full bg-fg/5 object-cover"
-        src={near ? '/icon-set/showcase.mp4' : undefined}
-        poster="/icon-set/showcase-poster.jpg"
-        muted
-        loop
-        autoPlay
-        playsInline
-        preload="none"
-        aria-label="A grid of icons swapping sets in a diagonal wave"
-      />
+    <div
+      ref={root}
+      data-reveal
+      className="shell squircle-outer grid overflow-hidden [--shell-pad:0px]"
+    >
+      {THEMES.map((t) => (
+        <video
+          key={t}
+          ref={(el) => {
+            videos.current[t] = el;
+          }}
+          className={cn(
+            'squircle-outer col-start-1 row-start-1 block aspect-square w-full object-cover transition-opacity duration-200',
+            SHOWCASE[t].fill,
+            t === theme ? 'opacity-100' : 'pointer-events-none opacity-0',
+          )}
+          src={loaded.includes(t) ? SHOWCASE[t].src : undefined}
+          poster={SHOWCASE[t].poster}
+          muted
+          loop
+          autoPlay={t === theme}
+          playsInline
+          preload="none"
+          aria-hidden={t !== theme}
+          aria-label={t === theme ? 'A grid of icons swapping sets in a diagonal wave' : undefined}
+        />
+      ))}
     </div>
   );
 };
