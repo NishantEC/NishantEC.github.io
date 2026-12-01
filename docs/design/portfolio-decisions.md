@@ -18,3 +18,5 @@ Each decision is a value in `src/design/design.ts` (`DESIGN`), editable live thr
 **Locked set (2026-11-06):** palette enform, background print, surface glass, radius 16, status pill off. These are the `DESIGN` defaults visitors get.
 
 Still open (optional, nothing blocks publishing): font, hero layout, closing.
+
+**2026-12-01:** palette back to `current` (stone). The owner did not like the sky and night colours.

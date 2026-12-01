@@ -37,7 +37,7 @@ export const LIVE: Design = {
 
 /** The decided design. Each value here is locked in the decisions log. */
 export const DESIGN: Design = {
-  palette: 'enform',
+  palette: 'current',
   background: 'print',
   surface: 'glass',
   radius: 16,
