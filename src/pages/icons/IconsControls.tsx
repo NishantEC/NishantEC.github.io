@@ -14,7 +14,9 @@ export const Segmented = <T extends string>({
   options: Option<T>[];
   onChange: (value: T, target: HTMLElement) => void;
 }) => (
-  <fieldset className="m-0 flex min-w-0 rounded-full border-0 bg-fg/[0.06] p-[3px]">
+  // A glass shell with a thin rim; the selected pill inside is the shell's
+  // radius minus that rim, so the two stay concentric.
+  <fieldset className="shell squircle-outer m-0 flex min-w-0 [--shell-pad:4px]">
     <legend className="sr-only">{label}</legend>
     {options.map((option) => {
       const selected = option.value === value;
@@ -25,7 +27,7 @@ export const Segmented = <T extends string>({
           aria-pressed={selected}
           onClick={(e) => onChange(option.value, e.currentTarget)}
           className={cn(
-            'relative rounded-full px-2.5 py-1.5 text-sm sm:px-3 outline-none transition-[background-color,color,box-shadow] duration-200',
+            'squircle-inner relative px-2.5 py-1.5 text-sm sm:px-3 outline-none transition-[background-color,color,box-shadow] duration-200',
             'focus-visible:ring-2 focus-visible:ring-accent',
             selected
               ? 'bg-surface text-fg shadow-[0_1px_2px_rgb(0_0_0/0.08),0_2px_8px_-2px_rgb(0_0_0/0.12)] dark:bg-white/12'

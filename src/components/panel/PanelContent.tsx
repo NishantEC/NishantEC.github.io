@@ -31,7 +31,7 @@ const ProjectView = ({ slug }: { slug: string }) => {
       {/* The other half of the card morph — see OpenSource.tsx. */}
       <motion.div
         layoutId={`mark:${project.slug}`}
-        className="squircle-xs relative aspect-[16/10] overflow-hidden border border-border"
+        className="squircle-outer relative aspect-[16/10] overflow-hidden bg-fg/[0.04]"
         style={{
           background: `radial-gradient(120% 100% at 50% 0%, ${project.accent}22, transparent 70%)`,
         }}
@@ -45,9 +45,7 @@ const ProjectView = ({ slug }: { slug: string }) => {
 
       <dl className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
         <dt className="sr-only">Status</dt>
-        <dd className="squircle-xs border border-border px-2 py-0.5 text-xs">
-          {STATUS_LABEL[project.status]}
-        </dd>
+        <dd className="squircle-xs bg-fg/6 px-2 py-0.5 text-xs">{STATUS_LABEL[project.status]}</dd>
         <dt className="sr-only">Year</dt>
         <dd className="text-xs">{project.year}</dd>
         {project.role && (
@@ -73,7 +71,7 @@ const ProjectView = ({ slug }: { slug: string }) => {
           href={project.repo}
           target="_blank"
           rel="noreferrer"
-          className="squircle-xs flex w-fit items-center gap-2 border border-border px-3 py-1.5 text-sm text-muted transition-colors hover:text-fg"
+          className="squircle-xs flex w-fit items-center gap-2 bg-fg/6 px-3 py-1.5 text-sm text-muted transition-colors hover:text-fg"
         >
           <GithubIcon className="size-4" />
           View repository

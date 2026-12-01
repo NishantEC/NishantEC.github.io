@@ -116,13 +116,13 @@ const Contacts = () => {
   return (
     <nav
       aria-label="Elsewhere"
-      className="squircle-sm relative flex items-center gap-0.5 border border-border bg-surface p-1"
+      className="shell squircle-outer relative flex items-center gap-0.5 [--shell-pad:0.25rem]"
       onPointerLeave={onRailLeave}
     >
       {box && (
         <motion.div
           aria-hidden="true"
-          className="squircle-xs pointer-events-none absolute top-1 bottom-1 bg-fg/6"
+          className="squircle-inner pointer-events-none absolute top-(--shell-pad) bottom-(--shell-pad) bg-fg/6"
           initial={false}
           animate={{ x: box.left, width: box.width, opacity: active ? 1 : 0 }}
           transition={{ duration: reduceMotion ? 0 : 0.25, ease: EASE }}
@@ -143,7 +143,7 @@ const Contacts = () => {
           onPointerEnter={onEnter(key)}
           onFocus={() => moveTo(key)}
           onBlur={() => moveTo(null)}
-          className={`tooltip-trigger squircle-xs relative z-10 grid size-9 shrink-0 place-items-center outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent sm:size-8 ${
+          className={`tooltip-trigger squircle-inner relative z-10 grid size-9 shrink-0 place-items-center outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent sm:size-8 ${
             active === key ? 'text-fg' : 'text-muted'
           }`}
         >

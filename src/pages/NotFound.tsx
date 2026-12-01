@@ -60,7 +60,7 @@ const NotFound = () => {
         </h1>
       </div>
 
-      <p className="squircle-xs overflow-x-auto border border-border bg-surface px-3 py-2 font-mono text-sm text-muted">
+      <p className="squircle-xs overflow-x-auto bg-fg/6 px-3 py-2 font-mono text-sm text-muted">
         <span>GET </span>
         <span className="text-fg">{pathname}</span>
       </p>
@@ -93,7 +93,7 @@ const NotFound = () => {
 
       <Link
         to="/"
-        className="squircle-xs w-fit border border-border px-3 py-1.5 text-sm text-muted transition-colors hover:text-fg"
+        className="squircle-xs w-fit bg-fg/6 px-3 py-1.5 text-sm text-muted transition-colors hover:text-fg"
       >
         Back to the start
       </Link>

@@ -68,10 +68,7 @@ const Experience = ({ index }: { index?: number }) => {
 
             <ul className="mt-2 flex flex-wrap gap-2">
               {job.stack.map((tech) => (
-                <li
-                  key={tech}
-                  className="squircle-xs border border-border px-2 py-1 text-sm text-muted"
-                >
+                <li key={tech} className="squircle-xs bg-fg/6 px-2 py-1 text-sm text-muted">
                   {tech}
                 </li>
               ))}

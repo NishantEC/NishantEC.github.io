@@ -73,15 +73,14 @@ const gemVars = ([l1, l2, l3]: Palette, [g1, g2, g3]: Palette) =>
     '--g3': g3,
   }) as React.CSSProperties;
 
-// Squircle corners come from the utilities in index.css; the 3px ring between
-// the two borders is the page background.
+// The glass shell and the card inside it share one radius token: the inner
+// corner is the outer one minus the shell's padding (utilities in index.css).
 const FRAME =
-  'shell group w-full squircle-outer border border-border bg-bg p-[3px] transition-transform duration-300 hover:-translate-y-0.5';
-const INNER =
-  'shell-in relative block h-full w-full overflow-hidden squircle-inner border border-white/10';
+  'shell group w-full squircle-outer transition-transform duration-300 hover:-translate-y-0.5';
+const INNER = 'shell-in relative block h-full w-full overflow-hidden squircle-inner';
 const LIFT =
   'transition-transform duration-500 ease-out group-hover:-translate-y-1.5 motion-reduce:transform-none';
-const SHADOW = 'shadow-[0_18px_40px_rgb(0_0_0/0.5)] ring-1 ring-white/10';
+const SHADOW = 'shadow-[0_18px_40px_rgb(0_0_0/0.5)]';
 
 const Shots = ({ media }: { media: Media }) => {
   // Several phone screens stand side by side, the middle one raised a little.

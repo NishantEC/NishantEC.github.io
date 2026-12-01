@@ -26,9 +26,9 @@ const MenuItem = ({
     type="button"
     onMouseEnter={onMouseEnter}
     onClick={(e) => onSelect(originOf(e.currentTarget))}
-    className={`flex items-center gap-2 rounded-lg p-2 ${isSelected ? 'bg-fg/5' : ''} ${
-      isCentered ? 'justify-center' : ''
-    } ${isActive ? 'outline outline-border' : ''}`}
+    className={`r-nest flex items-center gap-2 p-2 [--nest-pad:0.375rem] ${
+      isSelected ? 'bg-fg/5' : isActive ? 'bg-fg/[0.08]' : ''
+    } ${isCentered ? 'justify-center' : ''}`}
   >
     {children}
     {isLink && <ArrowUpRightIcon className="ml-auto size-4" />}

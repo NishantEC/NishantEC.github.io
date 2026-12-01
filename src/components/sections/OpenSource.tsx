@@ -51,13 +51,13 @@ const OpenSource = ({ index }: { index?: number }) => {
             type="button"
             key={project.slug}
             onClick={() => openProject(project.slug)}
-            className="squircle-sm relative flex flex-col border border-border bg-surface p-4 text-left transition-all hover:-translate-y-0.5 hover:shadow-lg/5"
+            className="shell squircle-outer relative flex flex-col text-left transition-transform hover:-translate-y-0.5 [--shell-pad:1rem]"
           >
             {/* Shares a `layoutId` with the same block in the pane, so the card
                 flies into the panel it opens instead of the two cross-fading. */}
             <motion.div
               layoutId={`mark:${project.slug}`}
-              className="squircle-xs mb-4 grid h-24 place-items-center"
+              className="squircle-inner mb-4 grid h-24 place-items-center"
               style={{
                 background: `radial-gradient(120% 100% at 50% 0%, ${project.accent}22, transparent 70%)`,
               }}

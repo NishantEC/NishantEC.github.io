@@ -37,9 +37,7 @@ const gemVars = ({ light: [l1, l2, l3], dark: [g1, g2, g3] }: NonNullable<Output
   }) as React.CSSProperties;
 
 const Mark = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => (
-  <div className={'grid size-20 place-items-center rounded-2xl border border-border ' + className}>
-    {children}
-  </div>
+  <div className={'squircle-xs grid size-20 place-items-center ' + className}>{children}</div>
 );
 
 // One slide per skill, showing what that skill made. Adding a skill later

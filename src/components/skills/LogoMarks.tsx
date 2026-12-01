@@ -13,11 +13,11 @@ export const EnformMark = () => (
 
 const LogoMarks = () => (
   <div className="flex h-full items-center justify-center gap-3">
-    <div className="grid size-16 place-items-center rounded-xl border border-border bg-black text-white">
+    <div className="grid size-16 place-items-center squircle-xs bg-black text-white">
       <EnformMark />
     </div>
     <img src={nekoAppIcon} alt="Neko" className="size-16" />
-    <div className="grid size-16 place-items-center rounded-xl border border-border bg-[#f7f1e4]">
+    <div className="grid size-16 place-items-center squircle-xs bg-[#f7f1e4]">
       <img src={dotmetricsMark} alt="Dotmetrics" className="size-9" />
     </div>
   </div>

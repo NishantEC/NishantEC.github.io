@@ -225,7 +225,7 @@ const CommandPalette = () => {
             role="dialog"
             aria-modal="true"
             aria-label="Command palette"
-            className="squircle-sm w-full max-w-lg overflow-hidden border border-border bg-surface shadow-2xl/40"
+            className="shell squircle-outer w-full max-w-lg overflow-hidden [--shell-pad:0.375rem]"
             initial={{ opacity: 0, y: -8, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
@@ -239,7 +239,7 @@ const CommandPalette = () => {
               placeholder="Jump to a project, change the theme…"
               aria-label="Search commands"
               aria-controls="palette-results"
-              className="w-full border-b border-border bg-transparent px-4 py-3.5 text-sm outline-none placeholder:text-muted"
+              className="squircle-inner w-full bg-fg/[0.05] px-4 py-3 text-sm outline-none placeholder:text-muted"
             />
 
             <div
@@ -269,7 +269,7 @@ const CommandPalette = () => {
                             action.run(originOf(e.currentTarget));
                             close();
                           }}
-                          className={`squircle-xs flex w-full items-center gap-2.5 px-2.5 py-2 text-left text-sm transition-colors ${
+                          className={`r-nest flex w-full items-center gap-2.5 px-2.5 py-2 [--nest-pad:calc(var(--shell-pad)+0.375rem)] text-left text-sm transition-colors ${
                             isSelected ? 'bg-fg/8 text-fg' : 'text-muted'
                           }`}
                         >

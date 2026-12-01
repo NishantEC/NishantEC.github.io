@@ -38,7 +38,7 @@ const DesignEditor = () => {
           options: ['glass', 'current'],
           default: DESIGN.surface,
         },
-        radius: [DESIGN.radius, 8, 32, 1] as [number, number, number, number],
+        radius: [DESIGN.radius, 8, 48, 1] as [number, number, number, number],
         statusPill: DESIGN.statusPill,
         headings: {
           type: 'select' as const,

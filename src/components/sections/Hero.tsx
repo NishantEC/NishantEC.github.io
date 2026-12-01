@@ -42,7 +42,7 @@ const Hero = () => {
   return (
     <section className="section flex scroll-mt-24 flex-col gap-12" id="hero">
       {statusPill && (
-        <span className="shell -mb-6 inline-flex items-center gap-2.5 self-start rounded-full border border-border px-3.5 py-1.5 text-sm text-fg">
+        <span className="shell -mb-6 inline-flex items-center gap-2.5 self-start rounded-full px-3.5 py-1.5 text-sm text-fg">
           <i
             aria-hidden="true"
             className="size-2 rounded-full bg-emerald-400 shadow-[0_0_8px] shadow-emerald-400"

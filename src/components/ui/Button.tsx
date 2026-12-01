@@ -40,7 +40,7 @@ const buttonVariants = cva(
           'hover:opacity-90 active:scale-[0.98] active:shadow-none',
         ),
         outline: cn(
-          'border-border bg-surface text-fg shadow-xs/5',
+          'border-transparent bg-surface text-fg shadow-xs/5',
           'hover:bg-fg/5 active:scale-[0.98] active:shadow-none',
         ),
         ghost: 'border-transparent text-muted hover:bg-fg/5 hover:text-fg active:scale-[0.98]',

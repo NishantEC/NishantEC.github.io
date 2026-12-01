@@ -47,10 +47,10 @@ const ClipActions = ({
          which was correct while the panels below were also DialKit cards — they
          are not any more; their own background was stripped so the columns read
          as one surface, and this strip was left as the only lighter band on the
-         card. The border stays: it is the only thing that needs to separate the
-         clip's own controls from the render's. */
-      className={`clip-actions border-border/60 border-t p-2 ${
-        roundBottomLeft ? 'sm:rounded-bl-[13px]' : ''
+         card. A faint fill, not a border, separates the clip's own controls
+         from the render's. */
+      className={`clip-actions corner-squircle bg-fg/[0.03] p-2 ${
+        roundBottomLeft ? 'sm:rounded-bl-(--r-in)' : ''
       }`}
     >
       {/* `clip-actions` is the same grid the control panels use — same columns,

@@ -116,8 +116,10 @@ const IconsPage = () => {
             />
           </div>
 
-          <div className="shell squircle-outer border border-border">
-            <div className="squircle-inner bg-surface/40 p-2.5 sm:p-4 dark:bg-white/[0.02]">
+          {/* The tiles' corners are the panel's minus its padding, so the
+              corner tiles sit parallel to the panel and the shell around it. */}
+          <div className="shell squircle-outer">
+            <div className="squircle-inner bg-surface/40 p-(--inner-pad) [--inner-pad:0.625rem] sm:[--inner-pad:1rem] dark:bg-white/[0.02]">
               <IconGrid style={style} allOn={allOn} columns={columns} />
             </div>
           </div>

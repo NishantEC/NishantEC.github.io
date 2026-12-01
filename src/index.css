@@ -33,6 +33,20 @@
     /* Text on an fg-filled control. The page colour works for stone, but not
      * for a page colour that is itself a hue (the redesign's sky is blue). */
     --on-fg: var(--bg);
+
+    /* One corner radius for the whole site. `--shell-r` is the design value
+     * (src/design/design.ts); `--sq` scales it where corner-shape: squircle
+     * applies, because a squircle reads smaller than a circle at the same
+     * radius. Nested boxes subtract their parent's padding from `--r-outer`,
+     * so every inner curve runs parallel to the one around it. */
+    --shell-r: 32px;
+    --shell-pad: 7px;
+    --sq: 1;
+    --r-outer: calc(var(--shell-r) * var(--sq));
+
+    @supports (corner-shape: squircle) {
+      --sq: 1.6;
+    }
   }
 
   .dark {
@@ -129,32 +143,16 @@
     z-index: 1;
   }
 
-  /* Squircled corners need a much larger radius to read as equivalent to a
-   * plain rounded one, so the radius grows only where corner-shape applies. */
-  .squircle {
-    border-radius: var(--radius-2xl);
-
-    @supports (corner-shape: squircle) {
-      corner-shape: squircle;
-      border-radius: 3rem;
-    }
-  }
-
-  .squircle-sm {
-    border-radius: var(--radius-xl);
-
-    @supports (corner-shape: squircle) {
-      corner-shape: squircle;
-      border-radius: 2rem;
-    }
-  }
-
+  /* Every rounded box takes the one design radius (`--r-outer`, see :root).
+   * Small controls end up as pills because the radius clamps to half their
+   * height, which is the intent. */
+  .squircle,
+  .squircle-sm,
   .squircle-xs {
-    border-radius: var(--radius-lg);
+    border-radius: var(--r-outer);
 
     @supports (corner-shape: squircle) {
       corner-shape: squircle;
-      border-radius: 1.25rem;
     }
   }
 
@@ -593,21 +591,42 @@
   }
 }
 
-/* Squircle corners where the browser supports corner-shape, a plain radius
- * elsewhere. A squircle reads smaller than a circle at the same radius, so the
- * supported path uses a larger one to land on the same visual size. */
+/* Radius utilities, all derived from `--r-outer`. Each one picks up
+ * corner-shape: squircle where it exists, so an inner curve nests in its outer
+ * one with the same shape and scale. The subtraction happens on the element
+ * itself, so a shell that sets its own `--shell-pad` (the toggles, the command
+ * box) gets inner corners that follow it.
+ *
+ *   squircle-outer  the shell
+ *   squircle-inner  a panel inset by the shell's padding
+ *   r-nest          anything inset by `--nest-pad` (defaults to the shell's)
+ *   r-tile          a tile in a squircle-inner panel padded by `--inner-pad` */
 @utility squircle-outer {
-  border-radius: var(--shell-r, 1.25rem);
+  border-radius: var(--r-outer);
   @supports (corner-shape: squircle) {
     corner-shape: squircle;
-    border-radius: calc(var(--shell-r, 1.25rem) * 1.6);
   }
 }
 @utility squircle-inner {
-  border-radius: calc(var(--shell-r, 1.25rem) - var(--shell-pad, 3px));
+  --r-in: max(0px, calc(var(--r-outer) - var(--shell-pad)));
+  border-radius: var(--r-in);
   @supports (corner-shape: squircle) {
     corner-shape: squircle;
-    border-radius: calc(var(--shell-r, 1.25rem) * 1.6 - var(--shell-pad, 3px));
+  }
+}
+@utility r-nest {
+  border-radius: max(var(--r-min, 4px), calc(var(--r-outer) - var(--nest-pad, var(--shell-pad))));
+  @supports (corner-shape: squircle) {
+    corner-shape: squircle;
+  }
+}
+@utility r-tile {
+  border-radius: max(
+    var(--r-min, 6px),
+    calc(var(--r-outer) - var(--shell-pad) - var(--inner-pad, 0px))
+  );
+  @supports (corner-shape: squircle) {
+    corner-shape: squircle;
   }
 }
 
@@ -630,7 +649,9 @@
     --gg2: var(--g2);
     --gg3: var(--g3);
     --gem-shade: 35%;
-    --gem-rim: color-mix(in oklch, var(--g1) 45%, transparent);
+    /* No rim in dark: a light top line shows as a bright crescent where it
+     * follows the rounded corners down. */
+    --gem-rim: transparent;
     --gem-cap-fg: white;
     --gem-cap-muted: rgb(255 255 255 / 0.65);
     --gem-sheen: rgb(255 255 255 / 0.14);
@@ -641,9 +662,7 @@
     radial-gradient(120% 90% at 12% 0%, color-mix(in oklch, var(--gg1) 60%, transparent), transparent 55%),
     radial-gradient(90% 80% at 100% 100%, color-mix(in oklch, var(--gg3), black var(--gem-shade)), transparent 70%),
     conic-gradient(from 210deg at 70% 30%, var(--gg2), var(--gg3), color-mix(in oklch, var(--gg2) 70%, var(--gg1)), var(--gg3), var(--gg2));
-  box-shadow:
-    inset 0 1px 0 var(--gem-rim),
-    inset 0 0 0 1px color-mix(in oklch, var(--gg1) 22%, transparent);
+  box-shadow: inset 0 1px 0 var(--gem-rim);
 
   &::before {
     content: '';

@@ -78,12 +78,11 @@ const SkillInstall = ({
   };
 
   return (
-    /* The same two-layer card the demo panel wears: two strokes with an empty
-       gutter between them, no fill on either. Radii are concentric — the inner
-       is the outer minus the gutter (16 - 3 = 13) — so the two curves stay
-       parallel rather than one cutting across the other. */
-    <div className="my-6 rounded-2xl border border-border bg-surface p-[3px]">
-      <div className="flex items-center gap-3 rounded-[13px] border border-border bg-surface px-4 py-3">
+    /* The site's glass shell with a filled panel inside it, no strokes. The
+       panel's corners are the shell's minus its padding, so the two curves
+       stay parallel rather than one cutting across the other. */
+    <div className="shell squircle-outer my-6 [--shell-pad:5px]">
+      <div className="squircle-inner flex items-center gap-3 bg-surface/60 py-3 pr-3 pl-5 dark:bg-white/[0.04]">
         {/* `select-all` so a reader without clipboard permission — or one who
           simply doesn't trust a copy button — can take it in one gesture.
 
@@ -102,7 +101,7 @@ const SkillInstall = ({
           // The label carries the result, not just the action, because the icon
           // swap is invisible to a screen reader.
           aria-label={copied ? 'Copied install command' : 'Copy install command'}
-          className="grid size-7 shrink-0 place-items-center rounded-md text-muted outline-none transition-[color,background-color,transform] hover:bg-fg/6 hover:text-fg focus-visible:ring-2 focus-visible:ring-accent active:scale-[0.96]"
+          className="r-nest grid size-7 shrink-0 place-items-center text-muted [--nest-pad:calc(var(--shell-pad)+0.75rem)] outline-none transition-[color,background-color,transform] hover:bg-fg/6 hover:text-fg focus-visible:ring-2 focus-visible:ring-accent active:scale-[0.96]"
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.span

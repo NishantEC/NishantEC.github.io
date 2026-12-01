@@ -153,10 +153,8 @@ const Menu = () => {
       {/* biome-ignore lint/a11y/noStaticElementInteractions: hover only reveals the menu; every action inside is a real button, and ⌘K opens it from the keyboard */}
       <div
         id="menu"
-        className={`menu-shell pointer-events-auto w-full rounded-[1.6rem] bg-surface/90 ring ring-border backdrop-blur-sm transition-all duration-400 ease-out ${
-          isOpen
-            ? 'max-w-[min(400px,calc(100vw-4rem))] rounded-b-xl shadow-2xl dark:shadow-2xl/50'
-            : 'max-w-xs shadow-lg/6'
+        className={`menu-shell shell squircle-outer pointer-events-auto w-full transition-[max-width] duration-400 ease-out [--shell-pad:0px] ${
+          isOpen ? 'max-w-[min(400px,calc(100vw-4rem))]' : 'max-w-xs'
         }`}
         onMouseEnter={() => !isTransitioning.current && setIsOpen(true)}
         onMouseLeave={() => !isTransitioning.current && setIsOpen(false)}

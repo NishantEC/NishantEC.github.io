@@ -121,8 +121,10 @@ export const HowItWorks = () => (
       <p className="text-muted leading-relaxed">
         In plain words, the way you would ask a designer.
       </p>
-      <blockquote className="mt-2 rounded-2xl bg-surface px-4 py-3 text-fg leading-relaxed shadow-[0_1px_2px_rgb(0_0_0/0.05)]">
-        {SAMPLE_PROMPT}
+      <blockquote className="shell squircle-outer mt-2">
+        <span className="squircle-inner block bg-surface/50 px-4 py-3 text-fg leading-relaxed dark:bg-white/[0.03]">
+          {SAMPLE_PROMPT}
+        </span>
       </blockquote>
     </Step>
     <Step n={3} title="Drop the files in">
@@ -202,7 +204,7 @@ export const Showcase = () => {
   }, []);
 
   return (
-    <div className="shell squircle-outer overflow-hidden border border-border">
+    <div className="shell squircle-outer overflow-hidden">
       <video
         ref={ref}
         className="squircle-inner block aspect-square w-full bg-fg/5 object-cover"
@@ -238,7 +240,7 @@ export const Download = () => (
         href={SKILL_URL}
         target="_blank"
         rel="noreferrer"
-        className="squircle-xs inline-flex h-10 items-center gap-2 border border-border bg-surface px-4 font-medium text-fg outline-none transition-colors hover:bg-fg/5 focus-visible:ring-2 focus-visible:ring-accent active:scale-[0.98] sm:h-9 sm:text-sm"
+        className="squircle-xs inline-flex h-10 items-center gap-2 bg-fg/[0.06] px-4 font-medium text-fg outline-none transition-colors hover:bg-fg/10 focus-visible:ring-2 focus-visible:ring-accent active:scale-[0.98] sm:h-9 sm:text-sm"
       >
         The skill on GitHub
         <ArrowUpRightIcon className="size-4" />

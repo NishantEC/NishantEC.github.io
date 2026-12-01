@@ -45,7 +45,7 @@ const Tile = ({
       }}
       onClick={() => hasState && setOn((v) => !v)}
       className={cn(
-        'icon-tile group relative grid aspect-square place-items-center rounded-[22%] outline-none',
+        'icon-tile group relative grid aspect-square place-items-center r-tile outline-none',
         'transition-[background-color,transform] duration-200 active:scale-[0.96]',
         'focus-visible:ring-2 focus-visible:ring-accent',
         !hasState && 'cursor-default',

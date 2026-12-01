@@ -37,7 +37,7 @@ const components: Record<string, ComponentType<{ children?: ReactNode }>> = {
     <code className="squircle-xs bg-fg/6 px-1.5 py-0.5 font-mono text-[0.85em]">{children}</code>
   ),
   pre: ({ children }) => (
-    <pre className="squircle-xs mb-4 overflow-x-auto border border-border bg-bg p-4 font-mono text-xs leading-relaxed">
+    <pre className="squircle-xs mb-4 overflow-x-auto bg-fg/[0.04] p-4 font-mono text-xs leading-relaxed">
       {children}
     </pre>
   ),
