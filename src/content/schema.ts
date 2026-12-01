@@ -57,9 +57,7 @@ export type SkillMeta = {
   blurb: string;
   date: string;
   /** Which interactive playground the entry mounts, if any. */
-  demo?: 'ascii' | 'icons';
-  /** Share image for the route, as a path under `public`. */
-  image?: string;
+  demo?: 'ascii';
   draft?: boolean;
 };
 

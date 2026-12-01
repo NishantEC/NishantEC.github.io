@@ -36,6 +36,11 @@
       "permanent": true
     },
     {
+      "source": "/skills/creating-icons",
+      "destination": "/icons",
+      "permanent": true
+    },
+    {
       "source": "/stash/:slug",
       "destination": "/skills/:slug",
       "permanent": true

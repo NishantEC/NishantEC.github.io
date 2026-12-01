@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import ArrowLeftIcon from '~icons/heroicons/arrow-left';
 import CommandPalette from '../../components/palette/CommandPalette';
@@ -7,14 +7,42 @@ import { useTheme } from '../../components/theme/useTheme';
 import { useDocumentMeta } from '../../utils/useDocumentMeta';
 import IconGrid from './IconGrid';
 import { Segmented, useColumns, useIsDark, useLightClass } from './IconsControls';
-import { Download, Examples, HowItWorks, Pitch, Section, Showcase } from './IconsSections';
+import {
+  Download,
+  Examples,
+  HowItWorks,
+  Pitch,
+  Section,
+  Showcase,
+  SKILL_URL,
+} from './IconsSections';
 import { counts, type IconStyle, motionCss } from './iconSvg';
 import './icons.css';
 
 const TITLE = 'Icons drawn for your app • Nishant Gupta';
 const DESCRIPTION =
   'A free, open source agent skill that draws new icons from a prompt, in your brand colour, with hover motion, light and dark.';
-const OG_IMAGE = '/icon-set/og.png';
+const OG_IMAGE = 'https://www.nishantg.com/icon-set/og.png';
+
+const setMeta = (attr: 'name' | 'property', key: string, content: string) => {
+  let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
+  if (!tag) {
+    tag = document.createElement('meta');
+    tag.setAttribute(attr, key);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute('content', content);
+};
+
+const useShareImage = () => {
+  useEffect(() => {
+    setMeta('property', 'og:image', OG_IMAGE);
+    setMeta('property', 'og:image:width', '1200');
+    setMeta('property', 'og:image:height', '630');
+    setMeta('name', 'twitter:card', 'summary_large_image');
+    setMeta('name', 'twitter:image', OG_IMAGE);
+  }, []);
+};
 
 const STYLES: { value: IconStyle; label: string }[] = [
   { value: 'layered', label: 'Layered' },
@@ -30,7 +58,8 @@ const IconsPage = () => {
   const columns = useColumns(12, 6);
 
   useLightClass(dark);
-  useDocumentMeta({ title: TITLE, description: DESCRIPTION, path: '/icons', image: OG_IMAGE });
+  useShareImage();
+  useDocumentMeta({ title: TITLE, description: DESCRIPTION, path: '/icons' });
 
   return (
     <div className="page-scroller h-dvh overflow-y-auto scrollbar-thin scrollbar-thumb-fg/20 scrollbar-track-transparent">
@@ -124,9 +153,14 @@ const IconsPage = () => {
 
         <footer className="border-border border-t pt-6 text-muted text-sm">
           Made with the{' '}
-          <Link to="/skills/creating-icons" className="text-fg underline-offset-4 hover:underline">
+          <a
+            href={SKILL_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="text-fg underline-offset-4 hover:underline"
+          >
             creating-icons
-          </Link>{' '}
+          </a>{' '}
           skill by{' '}
           <Link to="/" className="text-fg underline-offset-4 hover:underline">
             Nishant Gupta

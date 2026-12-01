@@ -12,6 +12,8 @@ import { EnformMark } from './LogoMarks';
 type Palette = [string, string, string];
 type Output = {
   slug: string;
+  /** Where the card goes; the skill's own page when unset. */
+  href?: string;
   label: string;
   note: string;
   /** Gem backdrop, pale for light theme and deep for dark, like the project cards. */
@@ -46,6 +48,7 @@ const Mark = ({ children, className = '' }: { children: React.ReactNode; classNa
 const OUTPUTS: Output[] = [
   {
     slug: 'creating-icons',
+    href: '/icons',
     label: 'creating-icons',
     note: 'icons with hover motion',
     // Sky, close to the light blue of the icons page.
@@ -134,7 +137,7 @@ const SkillsShowcase = () => {
       ))}
       <button
         type="button"
-        onClick={() => navigate('/skills/' + current.slug)}
+        onClick={() => navigate(current.href ?? '/skills/' + current.slug)}
         aria-label={'Open ' + current.slug}
         className="absolute inset-0 cursor-pointer appearance-none"
       >

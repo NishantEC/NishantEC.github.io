@@ -1,5 +1,5 @@
 import { lazy, Suspense, useRef } from 'react';
-import { Route, Routes, useLocation, useParams } from 'react-router';
+import { Navigate, Route, Routes, useLocation, useParams } from 'react-router';
 import CommandPalette from './components/palette/CommandPalette';
 import PanelRouteSync, { tabFromPath } from './components/panel/PanelRouteSync';
 import Experience from './components/sections/Experience';
@@ -58,6 +58,8 @@ function App() {
   const pageScrollerRef = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
   const standalone = useStandalone();
+
+  if (pathname === '/skills/creating-icons') return <Navigate to="/icons" replace />;
 
   if (pathname === '/icons') {
     return (

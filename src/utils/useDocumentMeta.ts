@@ -18,32 +18,6 @@ const setMeta = (selector: string, attr: string, value: string) => {
   tag.setAttribute(attr, value);
 };
 
-const IMAGE_TAGS = [
-  'meta[property="og:image"]',
-  'meta[property="og:image:width"]',
-  'meta[property="og:image:height"]',
-  'meta[name="twitter:image"]',
-];
-
-/**
- * A route with a share image gets a large card; every other route drops the
- * image tags, so one left behind by an earlier route never unfurls on this one.
- */
-const setImage = (image: string | undefined) => {
-  if (!image) {
-    for (const selector of IMAGE_TAGS) document.head.querySelector(selector)?.remove();
-    setMeta('meta[name="twitter:card"]', 'content', 'summary');
-    return;
-  }
-
-  const url = `${SITE}${image}`;
-  setMeta('meta[property="og:image"]', 'content', url);
-  setMeta('meta[property="og:image:width"]', 'content', '1200');
-  setMeta('meta[property="og:image:height"]', 'content', '630');
-  setMeta('meta[name="twitter:image"]', 'content', url);
-  setMeta('meta[name="twitter:card"]', 'content', 'summary_large_image');
-};
-
 /**
  * Keeps title, description, canonical and OG tags in step with the current
  * route.
@@ -58,13 +32,10 @@ export const useDocumentMeta = ({
   title,
   description,
   path,
-  image,
 }: {
   title: string;
   description: string;
   path: string;
-  /** A 1200x630 image under `public`, such as `/icon-set/og.png`. */
-  image?: string;
 }) => {
   useEffect(() => {
     const url = `${SITE}${path}`;
@@ -75,6 +46,5 @@ export const useDocumentMeta = ({
     setMeta('meta[property="og:title"]', 'content', title);
     setMeta('meta[property="og:description"]', 'content', description);
     setMeta('meta[property="og:url"]', 'content', url);
-    setImage(image);
-  }, [title, description, path, image]);
+  }, [title, description, path]);
 };
