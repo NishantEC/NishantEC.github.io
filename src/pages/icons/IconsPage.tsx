@@ -22,7 +22,7 @@ import './icons.css';
 const TITLE = 'Icons drawn for your app • Nishant Gupta';
 const DESCRIPTION =
   'A free, open source agent skill that draws new icons from a prompt, in your brand colour, with hover motion, light and dark.';
-const OG_IMAGE = 'https://www.nishantg.com/icon-set/og.png?v=2';
+const OG_IMAGE = 'https://www.nishantg.com/icon-set/og.png?v=3';
 
 const setMeta = (attr: 'name' | 'property', key: string, content: string) => {
   let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
