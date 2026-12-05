@@ -31,6 +31,17 @@
       "permanent": false
     },
     {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "rune-ui.nishantg.com"
+        }
+      ],
+      "destination": "https://www.nishantg.com/project/rune-ui",
+      "permanent": false
+    },
+    {
       "source": "/skills/video-to-ascii",
       "destination": "/skills/video2ascii",
       "permanent": true

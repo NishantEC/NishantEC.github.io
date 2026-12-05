@@ -7,6 +7,8 @@ import haleRecoveryScreenshot from '../../assets/projects/hale-recovery.png';
 import haleSleepScreenshot from '../../assets/projects/hale-sleep.png';
 import hermSlackScreenshot from '../../assets/projects/herm-slack.png';
 import nekoScreenshot from '../../assets/projects/neko.png';
+import runeDark from '../../assets/projects/rune-ui/cover-dark.webp';
+import runeLight from '../../assets/projects/rune-ui/cover-light.webp';
 import resumeDemo from '../../assets/projects/the-resume-thing.gif';
 
 /**
@@ -240,7 +242,20 @@ const NekoThumb = ({ accent, animate }: { accent: string; animate: boolean }) =>
   </div>
 );
 
+/** rune-ui: a real render of its own gallery, in whichever theme the site is in. */
+const RuneThumb = () => (
+  <>
+    <img src={runeLight} alt="" className="h-full w-full object-cover object-top dark:hidden" />
+    <img
+      src={runeDark}
+      alt=""
+      className="hidden h-full w-full object-cover object-top dark:block"
+    />
+  </>
+);
+
 const THUMBS: Record<string, typeof HermThumb> = {
+  'rune-ui': RuneThumb,
   herm: HermThumb,
   cterm: CtermThumb,
   'the-resume-thing': ResumeThumb,

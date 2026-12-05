@@ -1,10 +1,12 @@
 import { motion } from 'motion/react';
-import type { ComponentType } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 import GithubIcon from '~icons/simple-icons/github';
 import { findProject, findSkill } from '../../content/collections';
 import type { ProjectStatus } from '../../content/schema';
 import MdxBody from '../content/MdxBody';
 import ProjectThumb from '../projects/ProjectThumb';
+import RuneCommands from '../projects/RuneCommands';
+import RuneGallery from '../projects/RuneGallery';
 import AsciiArt from '../skills/AsciiArt';
 import SectionLabel from '../skills/SectionLabel';
 import SkillInstall from '../skills/SkillInstall';
@@ -21,6 +23,19 @@ const STATUS_LABEL: Record<ProjectStatus, string> = {
   archived: 'Archived',
   experiment: 'Experiment',
 };
+
+/** Components a project's MDX may place itself; stable identities, as for the skills. */
+const PROJECT_PARTS = {
+  RuneCommands,
+  RuneGallery,
+  /* A fenced block is a `pre` holding a `code`, and the inline-code chip would
+     otherwise be painted on every line of it. */
+  pre: ({ children }: { children?: ReactNode }) => (
+    <pre className="squircle-xs mb-4 overflow-x-auto border border-border bg-bg p-4 font-mono text-xs leading-relaxed [&_code]:bg-transparent [&_code]:p-0">
+      {children}
+    </pre>
+  ),
+} as unknown as Record<string, ComponentType>;
 
 const ProjectView = ({ slug }: { slug: string }) => {
   const project = findProject(slug);
@@ -74,7 +89,7 @@ const ProjectView = ({ slug }: { slug: string }) => {
         ))}
       </ul>
 
-      <MdxBody Content={project.Content} />
+      <MdxBody Content={project.Content} extra={PROJECT_PARTS} />
 
       {project.repo && (
         <a
