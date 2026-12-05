@@ -31,7 +31,7 @@ const PROJECT_PARTS = {
   /* A fenced block is a `pre` holding a `code`, and the inline-code chip would
      otherwise be painted on every line of it. */
   pre: ({ children }: { children?: ReactNode }) => (
-    <pre className="squircle-xs mb-4 overflow-x-auto border border-border bg-bg p-4 font-mono text-xs leading-relaxed [&_code]:bg-transparent [&_code]:p-0">
+    <pre className="squircle-xs mb-4 overflow-x-auto bg-fg/[0.04] p-4 font-mono text-xs leading-relaxed [&_code]:bg-transparent [&_code]:p-0">
       {children}
     </pre>
   ),

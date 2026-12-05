@@ -98,7 +98,7 @@ const RuneGallery = () => {
 
   return (
     <div className="my-6 flex flex-col gap-6">
-      <fieldset className="m-0 flex w-fit min-w-0 gap-1 rounded-xl border border-border p-[3px] text-xs">
+      <fieldset className="shell squircle-outer m-0 flex w-fit min-w-0 gap-0.5 text-xs [--shell-pad:0.25rem]">
         <legend className="sr-only">Gallery appearance</legend>
         {MODES.map((m) => (
           <button
@@ -106,8 +106,8 @@ const RuneGallery = () => {
             type="button"
             aria-pressed={mode === m.id}
             onClick={() => setMode(m.id)}
-            className={`rounded-[9px] px-3 py-1 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent ${
-              mode === m.id ? 'bg-fg/8 text-fg' : 'text-muted hover:text-fg'
+            className={`squircle-inner px-3 py-1.5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent ${
+              mode === m.id ? 'bg-fg/6 text-fg' : 'text-muted hover:text-fg'
             }`}
           >
             {m.label}
@@ -116,9 +116,11 @@ const RuneGallery = () => {
       </fieldset>
 
       {GROUPS.map((group) => (
-        <figure key={group.id} className="m-0 flex flex-col gap-2.5">
-          <div className="overflow-hidden rounded-2xl border border-border bg-surface">
-            <Shot id={group.id} name={group.name} mode={mode} />
+        <figure key={group.id} data-reveal className="m-0 flex flex-col gap-2.5">
+          <div className="shell squircle-outer [--shell-pad:5px]">
+            <div className="squircle-inner overflow-hidden">
+              <Shot id={group.id} name={group.name} mode={mode} />
+            </div>
           </div>
           <figcaption>
             <span className="font-medium text-fg">{group.name}</span>

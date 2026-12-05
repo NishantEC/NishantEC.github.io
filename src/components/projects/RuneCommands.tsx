@@ -36,7 +36,7 @@ const Row = ({ label, command }: { label: string; command: string }) => {
   };
 
   return (
-    <div className="flex items-center gap-3 rounded-[13px] border border-border bg-surface px-4 py-3">
+    <div className="squircle-inner flex items-center gap-3 bg-surface/60 py-3 pr-3 pl-5 dark:bg-white/[0.04]">
       <div className="min-w-0 flex-1">
         <p className="mb-1 text-xs text-muted">{label}</p>
         <code className="block select-all whitespace-normal break-words font-mono text-[13px] sm:overflow-x-auto sm:whitespace-nowrap">
@@ -47,7 +47,7 @@ const Row = ({ label, command }: { label: string; command: string }) => {
         type="button"
         onClick={copy}
         aria-label={copied ? `Copied: ${label}` : `Copy: ${label}`}
-        className="grid size-7 shrink-0 place-items-center rounded-md text-muted outline-none transition-[color,background-color,transform] hover:bg-fg/6 hover:text-fg focus-visible:ring-2 focus-visible:ring-accent active:scale-[0.96]"
+        className="grid size-7 shrink-0 place-items-center rounded-full text-muted outline-none transition-[color,background-color,transform] hover:bg-fg/6 hover:text-fg focus-visible:ring-2 focus-visible:ring-accent active:scale-[0.96]"
       >
         {copied ? <CheckIcon className="size-4" /> : <CopyIcon className="size-4" />}
       </button>
@@ -56,7 +56,7 @@ const Row = ({ label, command }: { label: string; command: string }) => {
 };
 
 const RuneCommands = () => (
-  <div className="my-6 flex flex-col gap-1 rounded-2xl border border-border bg-surface p-[3px]">
+  <div data-reveal className="shell squircle-outer my-6 flex flex-col gap-1 [--shell-pad:5px]">
     {STEPS.map((step) => (
       <Row key={step.command} {...step} />
     ))}
