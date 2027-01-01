@@ -24,7 +24,7 @@ const HEAT = [
 type Key = 'github' | 'linkedin' | 'x';
 type Box = { left: number; width: number };
 
-/** 'https://x.com/NishCodes' -> '@NishCodes' */
+/** 'https://x.com/n1sh4nt' -> '@n1sh4nt' */
 const handleOf = (url: string) => `@${url.split('/').filter(Boolean).pop()}`;
 
 /**
