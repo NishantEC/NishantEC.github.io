@@ -11,7 +11,7 @@ export const profile = {
   socials: {
     github: 'https://github.com/NishantEC',
     linkedin: 'https://www.linkedin.com/in/nishantxgupta/',
-    x: 'https://x.com/NishCodes',
+    x: 'https://x.com/n1sh4nt',
   },
 };
 
